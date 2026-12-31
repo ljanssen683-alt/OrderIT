@@ -333,8 +333,8 @@ function renderBasket() {
   box.innerHTML = "";
   if (!basket.size) {
     box.innerHTML = '<p class="note">Noch nichts ausgewählt. Klicke links auf „+ Liste“.</p>';
-    return;
-  }
+    
+  }else {
   const fields = document.createElement("div");
   fields.style.cssText = "display:grid;gap:7px;margin-top:8px;";
   const cIn = document.createElement("input");
@@ -370,6 +370,7 @@ function renderBasket() {
     g.append(send, msg);
     box.appendChild(g);
   });
+    }
     const hist = loadHistory();
   if (hist.length) {
     const wrap = document.createElement("div");
