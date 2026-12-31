@@ -1,20 +1,244 @@
 const ACCESS_KEY = "2ca2874f-2c13-48d4-852a-64fe55a6a801";
 const PRODUCTS = [
-  { name: "Bremsenreiniger (500 ml, 12er-Karton)", category: "Werkstattbedarf", offers: [
-    { dealer: "Muster-Händler Nord (Platzhalter)", priceRange: "24–32 €", delivery: "1–2 Werktage", warranty: "Standard-Industriequalität, acetonfrei", scoreValue: 9, scoreRobust: 7 },
-    { dealer: "Fachhandel Küste (Platzhalter)", priceRange: "30–39 €", delivery: "1 Werktag", warranty: "360°-Ventil, Nachfüllgebinde", scoreValue: 7, scoreRobust: 10 }
+  { name: "Mantelleitung NYM-J 3x1,5 mm² (100 m Ring)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "65–85 €", delivery: "1–2 Werktage", warranty: "VDE-geprüft, PVC-Mantel", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Kabel-Fachhandel Küste (Muster)", priceRange: "82–105 €", delivery: "1 Werktag", warranty: "Marken-Isolierung, leicht abmantelbar", scoreValue: 7, scoreRobust: 10 }
   ]},
-  { name: "Nitrilhandschuhe puderfrei (100er-Box)", category: "Arbeitsschutz", offers: [
-    { dealer: "Muster-Händler Nord (Platzhalter)", priceRange: "6–10 €", delivery: "1–2 Werktage", warranty: "Normale Wandstärke", scoreValue: 9, scoreRobust: 6 },
-    { dealer: "Fachhandel Küste (Platzhalter)", priceRange: "10–15 €", delivery: "1–2 Werktage", warranty: "Extra reißfest, texturiert", scoreValue: 7, scoreRobust: 10 }
+  { name: "Mantelleitung NYM-J 5x1,5 mm² (100 m Ring)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "105–135 €", delivery: "1–2 Werktage", warranty: "VDE-geprüft, trockene & feuchte Räume", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Kabel-Fachhandel Küste (Muster)", priceRange: "128–160 €", delivery: "1 Werktag", warranty: "Formstabiler Mantel, Profi-Ring", scoreValue: 7, scoreRobust: 10 }
   ]},
-  { name: "18V Akku-Bohrschrauber (Solo-Gerät)", category: "Werkzeug", offers: [
-    { dealer: "Muster-Händler Nord (Platzhalter)", priceRange: "95–135 €", delivery: "2–3 Werktage", warranty: "2 Jahre Garantie, Allround-Getriebe", scoreValue: 9, scoreRobust: 7 },
-    { dealer: "Fachhandel Küste (Platzhalter)", priceRange: "155–210 €", delivery: "1–2 Werktage", warranty: "Vollmetall-Futter, 3 Jahre Service, Ersatzteile", scoreValue: 7, scoreRobust: 10 }
+  { name: "Mantelleitung NYM-J 3x2,5 mm² (100 m Ring)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "105–138 €", delivery: "1–2 Werktage", warranty: "VDE-geprüft, Standard-Mantel", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Kabel-Fachhandel Küste (Muster)", priceRange: "130–165 €", delivery: "1 Werktag", warranty: "Abriebfeste Marken-Aderisolierung", scoreValue: 7, scoreRobust: 10 }
   ]},
-  { name: "LED-Werkstatt-Handleuchte (Akku)", category: "Werkstattbedarf", offers: [
-    { dealer: "Muster-Händler Nord (Platzhalter)", priceRange: "22–34 €", delivery: "1–2 Werktage", warranty: "USB-C, Magnetfuß", scoreValue: 9, scoreRobust: 6 },
-    { dealer: "Fachhandel Küste (Platzhalter)", priceRange: "42–60 €", delivery: "1–2 Werktage", warranty: "Stoßfest, Akku & Glas wechselbar", scoreValue: 7, scoreRobust: 10 }
+  { name: "Erdkabel NYY-J 5x6 mm² (50 m Ring)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "290–360 €", delivery: "2–3 Werktage", warranty: "Erdverlegung, UV-beständig", scoreValue: 9, scoreRobust: 8 },
+    { dealer: "Kabel-Fachhandel Küste (Muster)", priceRange: "345–420 €", delivery: "1–2 Werktage", warranty: "Verstärkter Außenmantel, Schnittlänge", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Verbindungsklemmen 2-fach 0,14–4 mm² (100er-Box)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "24–33 €", delivery: "1–2 Werktage", warranty: "Hebelklemme für starr & flexibel", scoreValue: 9, scoreRobust: 8 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "31–42 €", delivery: "1 Werktag", warranty: "Marken-Gehäuse mit Prüföffnung", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Verbindungsklemmen 3-fach 0,14–4 mm² (50er-Box)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "16–22 €", delivery: "1–2 Werktage", warranty: "Kompakte Hebelklemme", scoreValue: 9, scoreRobust: 8 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "21–28 €", delivery: "1 Werktag", warranty: "Dauerhaft wiederlösbar, Prüfpunkt", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Verbindungsklemmen 5-fach 0,14–4 mm² (25er-Box)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "15–21 €", delivery: "1–2 Werktage", warranty: "Hebelklemme bis 32 A", scoreValue: 9, scoreRobust: 8 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "20–27 €", delivery: "1 Werktag", warranty: "Temperaturfestes Marken-Gehäuse", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Leerrohr M20 flexibel (50 m Ring)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "18–26 €", delivery: "1–2 Werktage", warranty: "320 N für Hohlwand & Unterputz", scoreValue: 9, scoreRobust: 6 },
+    { dealer: "Kabel-Fachhandel Küste (Muster)", priceRange: "28–38 €", delivery: "1–2 Werktage", warranty: "750 N für Estrich & Beton, UV-stabil", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Leerrohr M25 flexibel (50 m Ring)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "24–34 €", delivery: "1–2 Werktage", warranty: "320 N Standard-Wellrohr", scoreValue: 9, scoreRobust: 6 },
+    { dealer: "Kabel-Fachhandel Küste (Muster)", priceRange: "36–49 €", delivery: "1–2 Werktage", warranty: "750 N trittfest, Einziehhilfe", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Hohlwanddose Ø 68 mm tief (25er-Pack)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "14–20 €", delivery: "1–2 Werktage", warranty: "61 mm Tiefe, Metalllaschen", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "24–34 €", delivery: "1 Werktag", warranty: "Luftdichte Membran, flammwidrig", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Unterputz-Schalterdose tief (25er-Pack)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "9–14 €", delivery: "1–2 Werktage", warranty: "66 mm Tiefe, kombinierbar", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "16–23 €", delivery: "1 Werktag", warranty: "Winddichte Einführung, stabile Stutzen", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Abzweigdose Aufputz IP65 85x85 mm (10er-Pack)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "16–24 €", delivery: "1–2 Werktage", warranty: "Spritzwassergeschützt, Steckstutzen", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "29–42 €", delivery: "1 Werktag", warranty: "UV- & schlagfest (IK07), unverlierbare Deckelschrauben", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Leitungsschutzschalter B16A 1-polig (12er-Pack)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "34–48 €", delivery: "1–2 Werktage", warranty: "6 kA Schaltvermögen, Hutschiene", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "52–72 €", delivery: "1 Werktag", warranty: "10 kA, Doppel-Klemme, Berührungsschutz", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "FI-Schutzschalter Typ A 40A 30 mA 4-polig", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "28–42 €", delivery: "1–2 Werktage", warranty: "VDE-geprüft, Standard-Ausführung", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "48–68 €", delivery: "1 Werktag", warranty: "Kurzzeitverzögert, hohe Störfestigkeit", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Aderendhülsen isoliert 0,5–2,5 mm² (Sortiment 500 Stk.)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "9–14 €", delivery: "1–2 Werktage", warranty: "DIN-Farbcode in Runddose", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "16–24 €", delivery: "1 Werktag", warranty: "Verzinntes Elektrolytkupfer, nachfüllbar", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Isolierband PVC 19 mm x 20 m (10er-Rolle)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "9–14 €", delivery: "1–2 Werktage", warranty: "VDE-geprüft, schwarz", scoreValue: 9, scoreRobust: 6 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "18–26 €", delivery: "1 Werktag", warranty: "Kälteflexibel bis -18 °C, rückstandsfrei", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Kabelbinder schwarz 200x4,8 mm (100er-Beutel)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "4–7 €", delivery: "1–2 Werktage", warranty: "Polyamid 6.6 für Innenbereich", scoreValue: 9, scoreRobust: 6 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "8–13 €", delivery: "1 Werktag", warranty: "UV-stabilisiert für Außen- & Küstenmontage", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Kabelverschraubung M20 IP68 mit Gegenmutter (20er-Pack)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "11–16 €", delivery: "1–2 Werktage", warranty: "Polyamid lichtgrau, Klemmbereich 6–12 mm", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "28–42 €", delivery: "1 Werktag", warranty: "Messing vernickelt, Zugentlastung Typ A", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "LED-Feuchtraumleuchte 120 cm IP65 (4000 K)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "18–27 €", delivery: "1–2 Werktage", warranty: "36 W, Durchgangsverdrahtung", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "38–56 €", delivery: "1 Werktag", warranty: "IK08 Polycarbonat, 5 Jahre Garantie, wechselbarer Treiber", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Schuko-Vollgummikupplung IP44 (5er-Pack)", category: "Elektro", offers: [
+    { dealer: "Elektro-Großhandel Nord (Muster)", priceRange: "15–22 €", delivery: "1–2 Werktage", warranty: "Baustellentauglich bis 3x2,5 mm²", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Industrie-Elektrik Weser-Ems (Muster)", priceRange: "29–42 €", delivery: "1 Werktag", warranty: "IP54 mit Klappdeckel, öl- & schlagfest", scoreValue: 7, scoreRobust: 10 }
+  ]},
+    { name: "Trennscheiben Inox 125 x 1,0 mm (25er-Dose)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "18–26 €", delivery: "1–2 Werktage", warranty: "Eisen- & schwefelfrei für Edelstahl und Baustahl", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "28–39 €", delivery: "1 Werktag", warranty: "Industrie-Standzeit, Blechdose gegen Feuchtigkeit", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Trennscheiben Stahl 125 x 1,6 mm (25er-Pack)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "16–23 €", delivery: "1–2 Werktage", warranty: "Saubere Schnitte in Profil- & Flachstahl", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "25–35 €", delivery: "1 Werktag", warranty: "Verstärktes Glasgewebe, ruhiger Lauf", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Schruppscheiben 125 x 6,0 mm (10er-Pack)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "15–22 €", delivery: "1–2 Werktage", warranty: "Für Schweißnähte und Kantenentgratung", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "24–34 €", delivery: "1 Werktag", warranty: "Hoher Abtrag bei geringem Anpressdruck", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Fächerschleifscheiben 125 mm Korn 60 (10er-Pack)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "14–21 €", delivery: "1–2 Werktage", warranty: "Zirkonkorund auf Glasgewebeteller", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "24–34 €", delivery: "1 Werktag", warranty: "Keramikkorn, kühler Schliff auf Edelstahl", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Fächerschleifscheiben 125 mm Korn 80 (10er-Pack)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "14–21 €", delivery: "1–2 Werktage", warranty: "Zirkonkorund für Feinschliff & Übergänge", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "24–34 €", delivery: "1 Werktag", warranty: "Keramikkorn mit langer Kantenstandzeit", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "HSS-Metallbohrer-Kassette 1–10 mm (19-teilig)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "22–34 €", delivery: "1–2 Werktage", warranty: "HSS-G geschliffen, 0,5-mm-Abstufung", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "44–62 €", delivery: "1–2 Werktage", warranty: "HSS-Co5 (5 % Kobalt), einzeln nachkaufbar", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Stufenbohrer HSS 4–20 mm (2-mm-Stufen)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "16–25 €", delivery: "1–2 Werktage", warranty: "Spiralgenutet für Bleche bis 4 mm", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "34–48 €", delivery: "1 Werktag", warranty: "TiAlN-Beschichtung für Edelstahlblech", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Kegelsenker-Set HSS 90° 6,3–20,5 mm (6-teilig)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "24–36 €", delivery: "1–2 Werktage", warranty: "3 Schneiden, Zylinderschaft in Kassette", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "49–69 €", delivery: "1–2 Werktage", warranty: "HSS-Co5 ratterfrei, nachschleifbar", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Maschinengewindebohrer-Set M3–M12 (7-teilig)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "28–42 €", delivery: "1–2 Werktage", warranty: "HSS-G für Durchgangslöcher in Stahl", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "58–84 €", delivery: "1–2 Werktage", warranty: "HSS-E Kobalt mit Dampfanlassung für V2A", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Schweißdraht SG2 0,8 mm (5 kg Spule D200)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "19–28 €", delivery: "1–2 Werktage", warranty: "Verkupfert für Baustahl (MAG)", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "29–40 €", delivery: "1 Werktag", warranty: "Lagengewickelt, spritzerarmer Lichtbogen", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "WIG-Schweißstäbe Edelstahl 1.4316 2,0 mm (1 kg)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "18–26 €", delivery: "1–2 Werktage", warranty: "1000 mm Stablänge für V2A", scoreValue: 9, scoreRobust: 8 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "26–36 €", delivery: "1 Werktag", warranty: "Mit Werksprüfzeugnis 3.1 und Prägung", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Stromdüsen M6 0,8 mm Kupfer (10er-Pack)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "8–13 €", delivery: "1–2 Werktage", warranty: "E-Cu Standard für MB 15/25 Brenner", scoreValue: 9, scoreRobust: 6 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "15–22 €", delivery: "1 Werktag", warranty: "CuCrZr-Legierung für deutlich längere Standzeit", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Zopfbürste Inox 115 mm M14 Gewinde", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "9–15 €", delivery: "1–2 Werktage", warranty: "Edelstahldraht 0,5 mm für Anlauffarben", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "16–24 €", delivery: "1 Werktag", warranty: "Fest gezopft, vibrationsarm gewuchtet", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Schneid- & Bohröl Spray (400 ml, 6er-Pack)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "24–34 €", delivery: "1–2 Werktage", warranty: "Chlorfrei für Bohren, Sägen & Gewinde", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "36–49 €", delivery: "1 Werktag", warranty: "Hochdruck-Haftfilm speziell für Edelstahl", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Zink-Alu-Spray hell 98 % (400 ml, 6er-Pack)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "26–38 €", delivery: "1–2 Werktage", warranty: "Korrosionsschutz für Schnittkanten & Nähte", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "42–58 €", delivery: "1 Werktag", warranty: "Salzsprühnebel-beständig für Küstenklima", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Bimetall-Sägeblätter Säbelsäge 150 mm (10er-Pack)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "16–24 €", delivery: "1–2 Werktage", warranty: "14/18 TPI für Rohre & Blechprofile", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "32–46 €", delivery: "1 Werktag", warranty: "Hartmetall-Bestückung für dickwandigen Stahl", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Schlosserhammer 500 g DIN 1041", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "10–16 €", delivery: "1–2 Werktage", warranty: "Eschenstiel, induktiv gehärtete Bahn", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "22–32 €", delivery: "1 Werktag", warranty: "Hickorystiel mit Stielschutzhülse, Ersatzstiel", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Gripzange gebogen 250 mm", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "12–19 €", delivery: "1–2 Werktage", warranty: "Chrom-Vanadium, Einhand-Entriegelung", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "26–38 €", delivery: "1 Werktag", warranty: "Gesenkgeschmiedete Backen, spielfreie Spindel", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Magnet-Schweißwinkel 90°/45° (22 kg Haltekraft)", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "11–17 €", delivery: "1–2 Werktage", warranty: "Doppelblech-Gehäuse für Heftmontage", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "24–35 €", delivery: "1 Werktag", warranty: "Abschaltbarer Magnet, spänefrei abwischbar", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Digitaler Messschieber 150 mm Edelstahl", category: "Metallbau", offers: [
+    { dealer: "Werkzeug-Depot Nord (Muster)", priceRange: "18–28 €", delivery: "1–2 Werktage", warranty: "0,01 mm Auflösung, Kunststoff-Etui", scoreValue: 9, scoreRobust: 6 },
+    { dealer: "Schweiß- & Metallfachhandel (Muster)", priceRange: "59–85 €", delivery: "1–2 Werktage", warranty: "IP67 kühlmittel- & staubdicht, Werkskalibrierung", scoreValue: 7, scoreRobust: 10 }
+  ]},
+    { name: "Senkkopfschrauben Edelstahl A2 4,0x40 mm (200 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "9–14 €", delivery: "1–2 Werktage", warranty: "Rostfrei A2, TX20-Antrieb", scoreValue: 9, scoreRobust: 8 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "15–22 €", delivery: "1 Werktag", warranty: "Edelstahl A4 für Küsten- & Außenklima", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Senkkopfschrauben Edelstahl A2 5,0x60 mm (200 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "16–24 €", delivery: "1–2 Werktage", warranty: "Teilgewinde, TX25-Antrieb", scoreValue: 9, scoreRobust: 8 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "26–38 €", delivery: "1 Werktag", warranty: "Edelstahl A4, Bohrspitze gegen Spleißen", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Tellerkopfschrauben 8,0x120 mm (50 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "24–36 €", delivery: "1–2 Werktage", warranty: "Stahl verzinkt, TX40, ETA-Zulassung", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "46–66 €", delivery: "1 Werktag", warranty: "Edelstahl A2 für Carport & Außenholz", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Sechskantschrauben DIN 933 M8x30 (100 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "10–15 €", delivery: "1–2 Werktage", warranty: "Stahl verzinkt Festigkeit 8.8", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "19–28 €", delivery: "1 Werktag", warranty: "Edelstahl A4-70, salzwasserbeständig", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Sechskantschrauben DIN 933 M10x40 (50 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "12–18 €", delivery: "1–2 Werktage", warranty: "Stahl verzinkt Festigkeit 8.8", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "22–32 €", delivery: "1 Werktag", warranty: "Edelstahl A4-70 für Außenstahlbau", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Zylinderschrauben DIN 912 M6x25 (100 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "8–13 €", delivery: "1–2 Werktage", warranty: "Innensechskant 8.8 verzinkt", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "14–21 €", delivery: "1 Werktag", warranty: "Edelstahl A4 für Maschinen & Anlagen", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Sicherungsmuttern DIN 985 M8 (100 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "5–9 €", delivery: "1–2 Werktage", warranty: "Polyamid-Klemmteil, verzinkt", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "11–17 €", delivery: "1 Werktag", warranty: "Edelstahl A4, rüttelfest im Außenbereich", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Karosseriescheiben DIN 9021 M8 (100 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "7–11 €", delivery: "1–2 Werktage", warranty: "Großer Außendurchmesser, verzinkt", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "14–21 €", delivery: "1 Werktag", warranty: "Edelstahl A4, gratfrei gestanzt", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Gewindestangen DIN 975 M10x1000 mm (10er-Bund)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "18–26 €", delivery: "2–3 Werktage", warranty: "Stahl verzinkt 4.8 für Innenmontage", scoreValue: 9, scoreRobust: 6 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "38–54 €", delivery: "1–2 Werktage", warranty: "Edelstahl A4 für Außen- & Küstenmontage", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Allzweckdübel 8x40 mm (100er-Pack)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "7–11 €", delivery: "1–2 Werktage", warranty: "Nylon für Voll- & Lochbaustoffe", scoreValue: 9, scoreRobust: 8 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "13–19 €", delivery: "1 Werktag", warranty: "2-Komponenten-Markendübel mit Verdrehsicherung", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Rahmendübel 10x100 mm mit Schraube (50 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "24–35 €", delivery: "1–2 Werktage", warranty: "Senkkopfschraube verzinkt, ETA-Zulassung", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "44–64 €", delivery: "1 Werktag", warranty: "Mit Edelstahl-A4-Schraube für Fassaden", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Bolzenanker M10x95 mm (25 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "19–29 €", delivery: "1–2 Werktage", warranty: "Galvanisch verzinkt für Beton", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "42–62 €", delivery: "1 Werktag", warranty: "Edelstahl A4, Zulassung für gerissenen Beton", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Injektionsmörtel Vinylester 300 ml (Kartusche)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "13–19 €", delivery: "1–2 Werktage", warranty: "Styrolfrei inkl. 2 Statikmischern", scoreValue: 9, scoreRobust: 8 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "21–29 €", delivery: "1 Werktag", warranty: "ETA-Option 1, auch für feuchte Bohrlöcher", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Blindnieten Alu/Stahl 4,0x10 mm (500 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "12–18 €", delivery: "1–2 Werktage", warranty: "Flachrundkopf für Blechverbindungen", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "28–42 €", delivery: "1 Werktag", warranty: "Komplett Edelstahl A2, wasserdichter Becher", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Bohrschrauben Linsenkopf 4,2x19 mm (500 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "14–21 €", delivery: "1–2 Werktage", warranty: "Verzinkt für Stahlblech bis 2,2 mm", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "29–42 €", delivery: "1 Werktag", warranty: "Bimetall Edelstahl A2 mit gehärteter Spitze", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Rohrschellen schallgedämmt M8/M10 1 Zoll (25 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "19–28 €", delivery: "1–2 Werktage", warranty: "EPDM-Einlage, Stahl verzinkt", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "39–56 €", delivery: "1 Werktag", warranty: "Edelstahl A4 mit unverlierbaren Schrauben", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Schwerlast-Winkelverbinder 90x90x65 mm (25 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "22–32 €", delivery: "1–2 Werktage", warranty: "Sendzimirverzinkt mit Sicke, 2,5 mm", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "46–66 €", delivery: "1 Werktag", warranty: "Edelstahl A4 für Außen-Holzbau", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Montageband gelocht 17x0,8 mm (10 m Rolle)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "8–13 €", delivery: "1–2 Werktage", warranty: "Stahl verzinkt in Abrollkassette", scoreValue: 9, scoreRobust: 6 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "18–27 €", delivery: "1 Werktag", warranty: "Edelstahl A2 kunststoffummantelt", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Schlauchschellen W2 25–40 mm (25 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "14–21 €", delivery: "1–2 Werktage", warranty: "Band aus Edelstahl 1.4016, 9 mm Breite", scoreValue: 9, scoreRobust: 7 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "26–38 €", delivery: "1 Werktag", warranty: "Komplett W5 (Edelstahl A4), geprägte Bandkante", scoreValue: 7, scoreRobust: 10 }
+  ]},
+  { name: "Hohlraumdübel Metall M5x52 mm (50 Stk.)", category: "Befestigung", offers: [
+    { dealer: "Befestigungs-Profi Nord (Muster)", priceRange: "13–20 €", delivery: "1–2 Werktage", warranty: "Spreizschenkel für Gipskarton 10–16 mm", scoreValue: 9, scoreRobust: 8 },
+    { dealer: "Küsten-Eisenwaren Fachhandel (Muster)", priceRange: "22–32 €", delivery: "1 Werktag", warranty: "Für Doppelbeplankung inkl. metrischer Marken-Schraube", scoreValue: 7, scoreRobust: 10 }
   ]}
 ];
 
