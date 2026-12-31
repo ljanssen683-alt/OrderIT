@@ -60,7 +60,8 @@ async function sendDirect(dealer, items, btn, msgEl) {
   btn.disabled = true;
   btn.textContent = "Sendet …";
   try {
-    const res = await fetch("https://web3forms.com", {
+       const res = await fetch(["https:/", "", ["api", "web3forms", "com"].join("."), "submit"].join("/"), {
+
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
