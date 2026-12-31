@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>orderit – Schnellbestellung für Betriebe</title>
+  <style>
+    :root { --bg:#0f1218; --card:#171c26; --alt:#111620; --line:#273042; --text:#f3f5f8; --muted:#a6b0c3; --accent:#e6b85c; --dark:#1b1407; --good:#34c789; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+    .wrap { max-width:1060px; margin:0 auto; padding:24px 16px 48px; }
+    .eyebrow { color:var(--accent); font-size:.82rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase; }
+    h1 { margin:6px 0 8px; font-size:clamp(1.55rem,3.5vw,2.2rem); line-height:1.2; }
+    .lead,.note,footer { color:var(--muted); }
+    .lead { margin:0; max-width:680px; }
+    .controls { margin:20px 0 14px; display:grid; gap:10px; }
+    .search { width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--text); font:inherit; }
+    .modes,.cats,.actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .mode-btn { flex:1 1 240px; padding:12px 14px; border-radius:12px; border:1px solid var(--line); background:var(--card); color:var(--text); font:inherit; font-weight:700; text-align:left; cursor:pointer; }
+    .mode-btn span { display:block; font-size:.82rem; font-weight:400; color:var(--muted); margin-top:2px; }
+    .mode-btn.active { background:var(--accent); color:var(--dark); border-color:var(--accent); }
+    .mode-btn.active span { color:#3a2d11; }
+    .cat-btn { padding:7px 12px; border-radius:999px; border:1px solid var(--line); background:var(--card); color:var(--muted); font:inherit; font-size:.85rem; font-weight:600; cursor:pointer; }
+    .cat-btn.active { background:var(--text); color:var(--bg); border-color:var(--text); }
+    .layout { display:grid; grid-template-columns:1fr 310px; gap:16px; align-items:start; margin-top:14px; }
+    @media (max-width:860px) { .layout { grid-template-columns:1fr; } }
+    .product,.sidebar { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px; }
+    .product { margin-bottom:12px; }
+    .sidebar { position:sticky; top:14px; }
+    .head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+    .head h2,.sidebar h2 { margin:0; font-size:1.08rem; }
+    .tag { font-size:.78rem; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 10px; }
+    .offer { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; background:var(--alt); border:1px solid var(--line); border-radius:12px; padding:11px 13px; margin-top:9px; }
+    .offer.top { border-color:var(--accent); }
+    @media (max-width:600px) { .offer { grid-template-columns:1fr; } }
+    .badge { display:inline-block; background:var(--accent); color:var(--dark); font-size:.7rem; font-weight:800; text-transform:uppercase; padding:2px 7px; border-radius:999px; margin-right:6px; }
+    .meta { margin-top:3px; font-size:.84rem; color:var(--muted); }
+    .btn { padding:8px 12px; border-radius:9px; border:1px solid var(--line); background:var(--card); color:var(--text); text-decoration:none; font:inherit; font-size:.85rem; font-weight:600; cursor:pointer; }
+    .btn.primary { background:var(--good); color:#062115; border-color:var(--good); }
+    .group { border-top:1px solid var(--line); padding-top:11px; margin-top:11px; }
+    .group h3 { margin:0 0 6px; font-size:.93rem; color:var(--accent); }
+    .item { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:.84rem; margin:6px 0; }
+    .qty { display:inline-flex; align-items:center; gap:6px; flex-shrink:0; }
+    .qty button { width:24px; height:24px; border-radius:6px; border:1px solid var(--line); background:var(--alt); color:var(--text); font-weight:700; cursor:pointer; }
+    .note,footer { font-size:.82rem; }
+    footer { margin-top:28px; padding-top:14px; border-top:1px solid var(--line); }
+    footer strong { color:var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">orderit · Test-Prototyp</div>
+      <h1>Artikel wählen, Priorität setzen, gesammelt anfragen</h1>
+      <p class="lead">Priorität wählen, Artikel nach Händler sammeln und mit einem Klick eine Anfrage mit ORDERIT-Kennung starten.</p>
+    </header>
+    <section class="controls">
+      <input id="search" class="search" type="search" placeholder="Artikel suchen (z. B. Bremsenreiniger, Akkuschrauber) …">
+      <div class="modes">
+        <button class="mode-btn active" type="button" data-mode="value">Preis-Leistung<span>Starkes Verhältnis aus Richtpreis, Lieferzeit und Qualität</span></button>
+        <button class="mode-btn" type="button" data-mode="robust">Robustheit &amp; Langlebigkeit<span>Längere Garantie, Ersatzteile und haltbares Material zuerst</span></button>
+      </div>
+      <div id="cats" class="cats"></div>
+    </section>
+    <div class="layout">
+      <main id="list"></main>
+      <aside class="sidebar"><h2>Sammel-Bestellliste</h2><div id="basket"></div></aside>
+    </div>
+    <p class="note">Hinweis: Alle Angaben sind Muster-Richtwerte zum Testen. Verbindlich ist der Tagespreis laut Angebot des Händlers.</p>
+    <footer>
+      <p><strong>Impressum:</strong> Leon Janssen · Esenser Str. 143, 26489 Ochtersum, Deutschland · E-Mail: ljanssen683@gmail.com</p>
+      <p><strong>Datenschutz-Hinweis:</strong> Statische Testseite ohne Cookies, Tracking oder Server. Erst beim Klick auf „Bestell-Mail“ öffnet sich dein E-Mail-Programm.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
