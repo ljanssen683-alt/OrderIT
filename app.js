@@ -243,6 +243,13 @@ const PRODUCTS = [
 ];
 
 let mode = "value", activeCat = "Alle", companyVal = "", addressVal = "";
+const HISTORY_KEY = "orderit_history_v1";
+const loadHistory = () => { try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) { return []; } };
+const saveHistory = (entry) => {
+  const list = [entry, ...loadHistory()].slice(0, 20);
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch (e) {}
+};
+
 const basket = new Map();
 const $ = (id) => document.getElementById(id);
 const makeRef = () => "ORDERIT-" + new Date().toISOString().slice(2, 10).replaceAll("-", "") + "-" + Math.floor(100 + Math.random() * 900);
@@ -297,6 +304,14 @@ async function sendDirect(dealer, items, btn, msgEl) {
     });
     const data = await res.json();
     if (data.success) {
+            saveHistory({
+        ref,
+        date: new Date().toLocaleDateString("de-DE"),
+        dealer,
+        prio,
+        items: items.map((i) => ({ name: i.name, dealer: i.dealer, priceRange: i.priceRange, qty: i.qty }))
+      });
+
       msgEl.textContent = "✓ Gesendet (" + ref + ")";
       items.forEach((i) => basket.delete(i.key));
       setTimeout(renderBasket, 1200);
@@ -355,6 +370,35 @@ function renderBasket() {
     g.append(send, msg);
     box.appendChild(g);
   });
+    const hist = loadHistory();
+  if (hist.length) {
+    const wrap = document.createElement("div");
+    wrap.className = "group";
+    wrap.innerHTML = "<h3>Letzte Anfragen (dieses Gerät)</h3>";
+    hist.slice(0, 5).forEach((h) => {
+      const row = document.createElement("div");
+      row.className = "item";
+      const info = document.createElement("span");
+      info.textContent = h.date + " · " + h.ref + " (" + h.items.length + " Pos.)";
+      const again = document.createElement("button");
+      again.type = "button";
+      again.className = "btn";
+      again.textContent = "Nochmal";
+      again.onclick = () => {
+        h.items.forEach((it) => {
+          const key = it.dealer + "|||" + it.name;
+          const cur = basket.get(key);
+          if (cur) cur.qty += it.qty;
+          else basket.set(key, { key, name: it.name, dealer: it.dealer, priceRange: it.priceRange, qty: it.qty });
+        });
+        renderBasket();
+      };
+      row.append(info, again);
+      wrap.appendChild(row);
+    });
+    box.appendChild(wrap);
+  }
+
 }
 
 function renderCats() {
