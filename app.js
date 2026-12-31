@@ -244,6 +244,12 @@ const PRODUCTS = [
 
 let mode = "value", activeCat = "Alle", companyVal = "", addressVal = "";
 const HISTORY_KEY = "orderit_history_v1";
+const PROFILE_KEY = "orderit_profile_v1";
+try {
+  const saved = JSON.parse(localStorage.getItem(PROFILE_KEY) || "null");
+  if (saved) { companyVal = saved.company || ""; addressVal = saved.address || ""; }
+} catch (e) {}
+
 const loadHistory = () => { try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || "[]"); } catch (e) { return []; } };
 const saveHistory = (entry) => {
   const list = [entry, ...loadHistory()].slice(0, 20);
@@ -335,41 +341,58 @@ function renderBasket() {
     box.innerHTML = '<p class="note">Noch nichts ausgewählt. Klicke links auf „+ Liste“.</p>';
     
   }else {
-  const fields = document.createElement("div");
-  fields.style.cssText = "display:grid;gap:7px;margin-top:8px;";
-  const cIn = document.createElement("input");
-  cIn.className = "search"; cIn.placeholder = "Firma / Name"; cIn.value = companyVal;
-  cIn.oninput = () => { companyVal = cIn.value; };
-  const aIn = document.createElement("input");
-  aIn.className = "search"; aIn.placeholder = "Lieferadresse & Rückruf/Mail"; aIn.value = addressVal;
-  aIn.oninput = () => { addressVal = aIn.value; };
-  fields.append(cIn, aIn);
-  box.appendChild(fields);
+     const fields = document.createElement("div");
+    fields.style.cssText = "display:grid;gap:7px;margin-top:8px;";
+    const cIn = document.createElement("input");
+    cIn.className = "search"; cIn.placeholder = "Firma / Name"; cIn.value = companyVal;
+    const aIn = document.createElement("input");
+    aIn.className = "search"; aIn.placeholder = "Lieferadresse & Rückruf/Mail"; aIn.value = addressVal;
+    const keepLabel = document.createElement("label");
+    keepLabel.className = "note";
+    keepLabel.style.cssText = "display:flex;align-items:center;gap:6px;margin:2px 0 0;cursor:pointer;";
+    const keepBox = document.createElement("input");
+    keepBox.type = "checkbox";
+    keepBox.checked = Boolean(localStorage.getItem(PROFILE_KEY));
+    const syncProfile = () => {
+      try {
+        if (keepBox.checked) localStorage.setItem(PROFILE_KEY, JSON.stringify({ company: companyVal, address: addressVal }));
+        else localStorage.removeItem(PROFILE_KEY);
+      } catch (e) {}
+    };
+    keepBox.onchange = syncProfile;
+    cIn.oninput = () => { companyVal = cIn.value; if (keepBox.checked) syncProfile(); };
+    aIn.oninput = () => { addressVal = aIn.value; if (keepBox.checked) syncProfile(); };
+    keepLabel.append(keepBox, document.createTextNode("Auf diesem Gerät merken"));
+    fields.append(cIn, aIn, keepLabel);
+    box.appendChild(fields);
 
-  const grouped = new Map();
-  basket.forEach((i) => {
-    if (!grouped.has(i.dealer)) grouped.set(i.dealer, []);
-    grouped.get(i.dealer).push(i);
-  });
-  grouped.forEach((items, dealer) => {
-    const g = document.createElement("div"); g.className = "group";
-    const h = document.createElement("h3"); h.textContent = dealer; g.appendChild(h);
-    items.forEach((i) => {
-      const r = document.createElement("div"); r.className = "item";
-      const t = document.createElement("span"); t.textContent = i.name;
-      const q = document.createElement("span"); q.className = "qty";
-      const m = document.createElement("button"); m.type = "button"; m.textContent = "−"; m.onclick = () => stepQty(i.key, -1);
-      const c = document.createElement("strong"); c.textContent = String(i.qty);
-      const p = document.createElement("button"); p.type = "button"; p.textContent = "+"; p.onclick = () => stepQty(i.key, 1);
-      q.append(m, c, p); r.append(t, q); g.appendChild(r);
+    const grouped = new Map();
+    basket.forEach((i) => {
+      if (!grouped.has(i.dealer)) grouped.set(i.dealer, []);
+      grouped.get(i.dealer).push(i);
     });
-    const send = document.createElement("button");
-    send.type = "button"; send.className = "btn primary"; send.style.marginTop = "8px"; send.textContent = "Direkt senden";
-    const msg = document.createElement("p"); msg.className = "note";
-    send.onclick = () => sendDirect(dealer, items, send, msg);
-    g.append(send, msg);
-    box.appendChild(g);
-  });
+    grouped.forEach((items, dealer) => {
+      const g = document.createElement("div"); g.className = "group";
+      const h = document.createElement("h3"); h.textContent = dealer; g.appendChild(h);
+      items.forEach((i) => {
+        const r = document.createElement("div"); r.className = "item";
+        const t = document.createElement("span"); t.textContent = i.name;
+        const q = document.createElement("span"); q.className = "qty";
+        const m = document.createElement("button"); m.type = "button"; m.textContent = "−"; m.onclick = () => stepQty(i.key, -1);
+        const c = document.createElement("strong"); c.textContent = String(i.qty);
+        const p = document.createElement("button"); p.type = "button"; p.textContent = "+"; p.onclick = () => stepQty(i.key, 1);
+        const x = document.createElement("button"); x.type = "button"; x.title = "Artikel entfernen"; x.textContent = "×";
+        x.onclick = () => { basket.delete(i.key); if (navigator.vibrate) navigator.vibrate(10); renderBasket(); };
+        q.append(m, c, p, x); r.append(t, q); g.appendChild(r);
+      });
+      const send = document.createElement("button");
+      send.type = "button"; send.className = "btn primary"; send.style.marginTop = "8px"; send.textContent = "Direkt senden";
+      const msg = document.createElement("p"); msg.className = "note";
+      send.onclick = () => sendDirect(dealer, items, send, msg);
+      g.append(send, msg);
+      box.appendChild(g);
+    });
+
     }
     const hist = loadHistory();
     if (hist.length) {
