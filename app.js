@@ -372,15 +372,17 @@ function renderBasket() {
   });
     }
     const hist = loadHistory();
-  if (hist.length) {
+    if (hist.length) {
     const wrap = document.createElement("div");
     wrap.className = "group";
     wrap.innerHTML = "<h3>Letzte Anfragen (dieses Gerät)</h3>";
-    hist.slice(0, 5).forEach((h) => {
+    hist.slice(0, 5).forEach((h, idx) => {
       const row = document.createElement("div");
       row.className = "item";
       const info = document.createElement("span");
       info.textContent = h.date + " · " + h.ref + " (" + h.items.length + " Pos.)";
+      const btns = document.createElement("span");
+      btns.style.cssText = "display:inline-flex;gap:5px;flex-shrink:0;";
       const again = document.createElement("button");
       again.type = "button";
       again.className = "btn";
@@ -394,7 +396,18 @@ function renderBasket() {
         });
         renderBasket();
       };
-      row.append(info, again);
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "btn";
+      del.title = "Eintrag löschen";
+      del.textContent = "×";
+      del.onclick = () => {
+        const next = loadHistory().filter((_, i) => i !== idx);
+        try { localStorage.setItem(HISTORY_KEY, JSON.stringify(next)); } catch (e) {}
+        renderBasket();
+      };
+      btns.append(again, del);
+      row.append(info, btns);
       wrap.appendChild(row);
     });
     box.appendChild(wrap);
